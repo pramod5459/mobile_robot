@@ -113,6 +113,10 @@ The complete physical bringup configuration still needs synchronization.
 
 The localization package runs AMCL and the Nav2 map server to estimate the robot's pose in an existing map.
 
+## EKF sensor fusion
+
+Two selectable experimental EKF modes fuse wheel odometry + IMU, or wheel odometry + IMU + metric stereo visual odometry. See [sensor fusion setup](mechabot_localization/SENSOR_FUSION.md) for comparison runs, covariance tuning and TF ownership. Existing navigation remains unchanged by default.
+
 ## Navigation
 
 The published Nav2 configuration includes:
