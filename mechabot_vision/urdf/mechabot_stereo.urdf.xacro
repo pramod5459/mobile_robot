@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="mechabot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Opt-in stereo variant. Normal Mechabot launch retains the original RGB camera. -->
+  <xacro:include filename="$(find mechabot_description)/urdf/mechabot.urdf.xacro"/>
+  <xacro:include filename="$(find mechabot_description)/urdf/mechabot_stereo.xacro"/>
+  <!-- Ideal simulated baseline; use measured extrinsics for physical stereo. -->
+  <xacro:mechabot_stereo_pair baseline="0.10"/>
+</robot>

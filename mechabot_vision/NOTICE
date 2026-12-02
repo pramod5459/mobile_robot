@@ -1,0 +1,5 @@
+Derived in part from Antonio Brandi's Self-Driving and ROS 2 – Learn by Doing – Perception & Vision, Apache-2.0.
+https://github.com/AntoBrandi/Self-Driving-and-ROS-2-Learn-by-Doing-Perception-Vision
+Reference revision e807a30fe52e4c231dde9f73ae0be33e8f09e019.
+Section9_Visual_SLAM/bumperbot_ws/src: bumperbot_vision feature_detector.py, stereo_vision.py, visual_odometry.launch.py and bumperbot_mapping visual_slam.launch.py / rtabmap.yaml.
+Modified for Mechabot topics, calibration, isolated TF, mapping/localization modes and Humble-compatible Python publishers. The source course is credited; implementation and validation status are distinct.

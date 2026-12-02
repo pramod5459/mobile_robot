@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Stereo cameras: optical z forward, x right, y down (REP-103).
+       Baseline below is a simulation assumption, NOT a hardware calibration.
+       Measure actual camera extrinsics and calibrate both cameras before use.
+       RTAB-Map stereo odometry consumes rectified images and CameraInfo,
+       including right P[3] = -fx * baseline. URDF alone is not calibration. -->
+  <xacro:macro name="mechabot_stereo_camera" params="side lateral">
+    <link name="${side}_stereo_link">
+      <inertial><mass value="0.001"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+    </link>
+    <joint name="${side}_stereo_joint" type="fixed">
+      <parent link="camera_link"/><child link="${side}_stereo_link"/>
+      <origin xyz="0 ${lateral} 0" rpy="0 0 0"/>
+    </joint>
+    <link name="${side}_stereo_optical"/>
+    <joint name="${side}_stereo_optical_joint" type="fixed">
+      <parent link="${side}_stereo_link"/><child link="${side}_stereo_optical"/>
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+    <gazebo reference="${side}_stereo_link">
+      <sensor name="${side}_stereo" type="camera">
+        <always_on>true</always_on><update_rate>10</update_rate>
+        <topic>/${side}_camera/image_raw</topic>
+        <gz_frame_id>${side}_stereo_optical</gz_frame_id>
+        <camera name="${side}_stereo">
+          <camera_info_topic>/${side}_camera/camera_info</camera_info_topic>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>8.0</far></clip>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:macro name="mechabot_stereo_pair" params="baseline">
+    <xacro:mechabot_stereo_camera side="left" lateral="${baseline/2}"/>
+    <xacro:mechabot_stereo_camera side="right" lateral="${-baseline/2}"/>
+  </xacro:macro>
+</robot>

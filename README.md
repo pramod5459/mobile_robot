@@ -252,6 +252,10 @@ The driver publishes `sensor_msgs/msg/LaserScan` on `/scan`, which SLAM Toolbox,
 | `/map` | Occupancy grid |
 | `/tf`, `/tf_static` | Coordinate-frame transforms |
 
+## Experimental stereo vision and visual SLAM
+
+The [mechabot_vision](mechabot_vision/) package adapts Antonio Brandi's Apache-2.0 Perception & Vision course for Mechabot, including stereo disparity, point cloud, RTAB-Map odometry, mapping and saved-map localization. An opt-in stereo URDF model preserves the normal LiDAR setup. This integration is pending ROS build, simulation and physical-camera validation.
+
 ## Engineering work and next steps
 
 - Synchronize the physical URDF/Xacro, hardware bringup and any locally modified ESP32 firmware.
