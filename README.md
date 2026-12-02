@@ -99,6 +99,18 @@ The project includes hands-on mechanical assembly, wiring, sensor integration, e
 
 The mapping package configures SLAM Toolbox with laser scan input, scan matching, loop closure and a 0.05 m occupancy-grid resolution. Maps are stored in the mapping package.
 
+### Real-world kitchen mapping
+
+The [kitchen_area map](mechabot_mapping/maps/kitchen_area/) was generated using the physical Mechabot and SLAM Toolbox, followed by AMCL localization and Nav2 navigation. The saved occupancy grid is 236 × 176 cells at 0.05 m/cell (11.8 × 8.8 m total grid extent). The original PGM data is preserved; only the map name and YAML image reference have changed.
+
+After building and sourcing the workspace, and starting the matching physical robot bringup, localize using:
+
+```bash
+ros2 launch mechabot_localization global_localization.launch.py map_name:=kitchen_area use_sim_time:=false
+```
+
+The complete physical bringup configuration still needs synchronization.
+
 The localization package runs AMCL and the Nav2 map server to estimate the robot's pose in an existing map.
 
 ## Navigation
