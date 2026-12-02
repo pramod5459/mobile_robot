@@ -4,7 +4,7 @@
 
 Mechabot is a differential-drive mobile robotics project combining simulation, physical hardware integration and autonomous indoor navigation. The project explores the complete robotics stack, from motor control and sensor feedback to mapping, localization, path planning and execution.
 
-On physical hardware, Mechabot has successfully navigated autonomously to a room using ROS 2 and Nav2. This repository contains the simulation, robot description, controller, mapping, localization and navigation packages. The newer hardware bringup, firmware and visual-odometry experiments will be synchronized from the development workspace.
+On physical hardware, Mechabot has successfully navigated autonomously to a room using ROS 2 and Nav2. This repository contains the simulation, robot description, controller, mapping, localization and navigation packages. The original AMR-Mastery firmware package is now included, with source attribution. The matching physical robot description, newer hardware bringup and visual-odometry experiments still need to be synchronized from the development workspace.
 
 ## Demonstrations
 
@@ -22,7 +22,7 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 | Differential-drive control and wheel odometry | Source available |
 | SLAM Toolbox mapping and AMCL localization | Source available |
 | Nav2 planning, costmaps and path following | Source available |
-| Physical robot assembly and autonomous indoor navigation | Completed on hardware; hardware-specific source pending synchronization |
+| Physical robot assembly and autonomous indoor navigation | Completed on hardware; firmware available; physical robot description and local configuration pending synchronization |
 | Camera-based line following and custom path-planning experiments | Experimented in local workspace; source pending synchronization |
 | Visual odometry and fusion of vision, IMU and wheel odometry | Implemented/experimented in local workspace; source and validation details pending synchronization |
 
@@ -75,7 +75,7 @@ SLAM Toolbox or AMCL supplies the global localization transform, while wheel odo
 | 12 V battery and voltage regulator | Power supply |
 | 3D-printed chassis and mounts | Mechanical integration and prototyping |
 
-The project includes hands-on mechanical assembly, wiring, sensor integration, embedded communication and troubleshooting. Hardware-specific configuration and wiring documentation will be added with the updated source.
+The project includes hands-on mechanical assembly, wiring, sensor integration, embedded communication and troubleshooting. The imported firmware and C++ hardware interface are documented in [mechabot_firmware](mechabot_firmware/). Physical configuration and wiring documentation will be added with the matching local source.
 
 ## Software stack
 
@@ -124,6 +124,7 @@ These are configurations and capabilities of the published stack, not measured g
 | [mechabot_mapping](mechabot_mapping/) | SLAM Toolbox configuration and saved maps |
 | [mechabot_localization](mechabot_localization/) | AMCL and map server |
 | [mechabot_navigation](mechabot_navigation/) | Nav2 planners, controllers, behavior tree and costmaps |
+| [mechabot_firmware](mechabot_firmware/) | ESP32 control, C++ ros2_control hardware interface, sensor drivers and hardware launch |
 | [mechabot_scripts](mechabot_scripts/) | Camera, IMU, LiDAR, marker and maze experiment scripts |
 
 ## Getting started — simulation
@@ -217,7 +218,7 @@ In RViz, set the initial pose and send a navigation goal. For the separate-world
 
 ## Engineering work and next steps
 
-- Publish the current physical hardware bringup and ESP32 firmware.
+- Synchronize the physical URDF/Xacro, hardware bringup and any locally modified ESP32 firmware.
 - Publish custom path-planning, visual odometry and sensor-fusion experiments with their configuration and limitations.
 - Add photographs, wiring diagrams, recorded navigation runs and calibration documentation.
 - Measure navigation success rate, goal error, repeatability and state-estimation accuracy using documented test conditions and ground truth where available.
@@ -225,7 +226,7 @@ In RViz, set the initial pose and send a navigation goal. For the separate-world
 
 ## Acknowledgments
 
-The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. Additional upstream project and asset attribution will be documented as the source is synchronized.
+The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. The imported firmware comes from [MechaMind-Labs/AMR-Mastery](https://github.com/MechaMind-Labs/AMR-Mastery); its original author metadata and upstream license notice are preserved in the firmware package. Additional upstream project and asset attribution will be documented as the source is synchronized.
 
 ## Author
 
