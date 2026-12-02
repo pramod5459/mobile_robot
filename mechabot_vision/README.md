@@ -54,7 +54,14 @@ The mapping and localization modes use the same database. Incremental memory is 
 
 ## Real stereo cameras
 
-Use calibrated, synchronized, rectified image and CameraInfo streams. The defaults are /stereo/left/image_rect, /stereo/right/image_rect, /stereo/left/camera_info and /stereo/right/camera_info. Override left_image/right_image/left_info/right_info at launch if necessary. Set use_sim_time:=false. Replace the ideal stereo model with measured extrinsics and actual optical frame IDs. Do not use the simulation relay to fabricate real calibration. Camera drivers, actual baseline, distortion calibration, mounting and time synchronization remain hardware-specific.
+Use calibrated, synchronized, rectified image and CameraInfo streams. The defaults are /stereo/left/image_rect, /stereo/right/image_rect, /stereo/left/camera_info and /stereo/right/camera_info. Override left_image/right_image/left_info/right_info at launch if necessary. Set use_sim_time:=false. For raw physical camera streams, use the optional rectification launch:
+
+```bash
+ros2 launch mechabot_vision stereo_rectification.launch.py
+ros2 launch mechabot_vision visual_slam.launch.py mode:=mapping use_sim_time:=false left_info:=/left_camera/camera_info right_info:=/right_camera/camera_info
+```
+
+Run each command in its own sourced terminal. The driver CameraInfo must contain the stereo calibration matrices. The rectification node does not calibrate the cameras. Replace the ideal stereo model with measured extrinsics and actual optical frame IDs. Do not use the simulation relay to fabricate real calibration. Camera drivers, actual baseline, distortion calibration, mounting and time synchronization remain hardware-specific.
 
 ## TF and fusion
 
