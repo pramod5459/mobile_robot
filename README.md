@@ -1,0 +1,234 @@
+# Mechabot — Autonomous Mobile Robot
+
+**ROS 2 | Navigation | SLAM | State Estimation | Computer Vision | Embedded Systems**
+
+Mechabot is a differential-drive mobile robotics project combining simulation, physical hardware integration and autonomous indoor navigation. The project explores the complete robotics stack, from motor control and sensor feedback to mapping, localization, path planning and execution.
+
+On physical hardware, Mechabot has successfully navigated autonomously to a room using ROS 2 and Nav2. This repository contains the simulation, robot description, controller, mapping, localization and navigation packages. The newer hardware bringup, firmware and visual-odometry experiments will be synchronized from the development workspace.
+
+## Demonstrations
+
+- **Physical robot — autonomous indoor navigation:** video to be added.
+- **Gazebo — mapping, localization and navigation:** screenshots to be added.
+- **Visual odometry and sensor fusion:** experiment documentation to be added.
+
+<!-- Add actual photographs under docs/images/ and links to recorded demonstrations here. -->
+
+## Project status
+
+| Subsystem | Status |
+| --- | --- |
+| URDF/Xacro robot model and Gazebo simulation | Source available |
+| Differential-drive control and wheel odometry | Source available |
+| SLAM Toolbox mapping and AMCL localization | Source available |
+| Nav2 planning, costmaps and path following | Source available |
+| Physical robot assembly and autonomous indoor navigation | Completed on hardware; hardware-specific source pending synchronization |
+| Camera-based line following and custom path-planning experiments | Experimented in local workspace; source pending synchronization |
+| Visual odometry and fusion of vision, IMU and wheel odometry | Implemented/experimented in local workspace; source and validation details pending synchronization |
+
+## System architecture
+
+The following diagram shows the conceptual architecture, including hardware-side work that is not yet fully published in this repository.
+
+```mermaid
+flowchart TD
+    G[Navigation goal] --> N[Nav2 behavior tree]
+    L[2D LiDAR] --> S[SLAM Toolbox / AMCL]
+    L --> CM[Global and local costmaps]
+    E[Wheel encoders] --> O[Wheel odometry]
+    I[IMU] --> F[State estimation / sensor fusion]
+    C[Camera] --> V[Visual odometry experiments]
+    V --> F
+    O --> F
+    O --> S
+    F -. Local hardware integration .-> S
+    S --> N
+    CM --> P[Global planner]
+    N --> P
+    P --> T[Path-following controller]
+    CM --> T
+    T --> M[Velocity command / twist mux]
+    M --> D[Differential-drive controller]
+    D --> H[Motor control and physical drivetrain]
+    H --> E
+```
+
+The navigation stack uses the standard ROS coordinate-frame convention:
+
+```text
+map → odom → base_footprint → base_link → sensor frames
+```
+
+SLAM Toolbox or AMCL supplies the global localization transform, while wheel odometry or a configured state estimator supplies the local motion estimate. On a fused hardware configuration, only one node should publish the odom-to-base transform.
+
+## Physical hardware
+
+| Component | Role |
+| --- | --- |
+| Raspberry Pi 4 | Onboard Linux and ROS 2 computing |
+| ESP32 | Embedded motor control and encoder interface |
+| RPLIDAR A1 | 2D laser scanning for mapping and obstacle detection |
+| IMU | Inertial measurements |
+| RGB camera | Vision and visual-odometry experiments |
+| DC geared motors with encoders | Differential-drive actuation and feedback |
+| L298N motor driver | Motor power interface |
+| 12 V battery and voltage regulator | Power supply |
+| 3D-printed chassis and mounts | Mechanical integration and prototyping |
+
+The project includes hands-on mechanical assembly, wiring, sensor integration, embedded communication and troubleshooting. Hardware-specific configuration and wiring documentation will be added with the updated source.
+
+## Software stack
+
+| Technology | Purpose |
+| --- | --- |
+| ROS 2 Humble | Middleware, nodes, topics, actions and services |
+| Gazebo | Simulation and sensor testing |
+| URDF / Xacro | Robot geometry, joints and sensor frames |
+| ros2_control | Robot control interfaces |
+| diff_drive_controller | Differential-drive commands and odometry |
+| SLAM Toolbox | LiDAR-based mapping |
+| AMCL | Localization on a saved occupancy map |
+| Nav2 | Autonomous navigation |
+| Smac Planner 2D | A*-based global path planning |
+| Regulated Pure Pursuit | Local path tracking and velocity regulation |
+| TF2 / RViz | Frame transformations and visualization |
+| Python / C++ | Robotics software and embedded development |
+| OpenCV | Camera processing and visual-odometry experiments |
+
+## Mapping and localization
+
+The mapping package configures SLAM Toolbox with laser scan input, scan matching, loop closure and a 0.05 m occupancy-grid resolution. Maps are stored in the mapping package.
+
+The localization package runs AMCL and the Nav2 map server to estimate the robot's pose in an existing map.
+
+## Navigation
+
+The published Nav2 configuration includes:
+
+- Smac Planner 2D for global planning.
+- Regulated Pure Pursuit for path following.
+- Static, obstacle and inflation layers in the global costmap.
+- Rolling local costmap with laser-based obstacle marking and clearing.
+- A behavior tree for periodic replanning and recovery behaviors (wait, back up and spin).
+- Path smoothing and waypoint following.
+
+These are configurations and capabilities of the published stack, not measured guarantees of physical robot performance.
+
+## Repository structure
+
+| Package | Responsibility |
+| --- | --- |
+| [mechabot_description](mechabot_description/) | URDF/Xacro, meshes, sensor definitions, Gazebo worlds, RViz |
+| [mechabot_controller](mechabot_controller/) | Differential-drive controller, joystick and twist multiplexer |
+| [mechabot_bringup](mechabot_bringup/) | Simulation and experiment launch files |
+| [mechabot_mapping](mechabot_mapping/) | SLAM Toolbox configuration and saved maps |
+| [mechabot_localization](mechabot_localization/) | AMCL and map server |
+| [mechabot_navigation](mechabot_navigation/) | Nav2 planners, controllers, behavior tree and costmaps |
+| [mechabot_scripts](mechabot_scripts/) | Camera, IMU, LiDAR, marker and maze experiment scripts |
+
+## Getting started — simulation
+
+The development environment uses Ubuntu 22.04 and ROS 2 Humble. Install a compatible Gazebo / ROS-Gazebo integration, ros2_control, Nav2, SLAM Toolbox and the package dependencies. Gazebo bridge message names vary by version; use the versions compatible with your ROS distribution.
+
+```bash
+source /opt/ros/humble/setup.bash
+mkdir -p ~/mechabot_ws/src
+cd ~/mechabot_ws/src
+git clone https://github.com/pramod5459/mobile_robot.git
+cd ~/mechabot_ws
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install
+source install/setup.bash
+```
+
+The package manifests are still being maintained; additional dependencies may need to be installed manually. The following commands are based on the published launch files and have not been rerun on a clean installation for this README.
+
+### Launch simulation
+
+```bash
+ros2 launch mechabot_bringup simulated_robot.launch.py
+```
+
+This launch currently starts Gazebo with the maze-return world, robot controllers and RViz. Mapping, localization, navigation and the joystick/twist multiplexer are separate launch steps.
+
+To select another world, launch the description and controller separately (do not start these on top of an existing simulation):
+
+```bash
+ros2 launch mechabot_description gazebo.launch.py world_name:=small_house
+```
+
+In a separate sourced terminal:
+
+```bash
+ros2 launch mechabot_controller controller.launch.py
+```
+
+### Mapping mode
+
+In separate sourced terminals, start the command multiplexer and mapping:
+
+```bash
+ros2 launch mechabot_controller joystick.launch.py use_sim_time:=true
+ros2 launch mechabot_mapping slam.launch.py use_sim_time:=true
+```
+
+For keyboard teleoperation, publish commands to `/key_vel` through the multiplexer (requires teleop_twist_keyboard):
+
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/key_vel
+```
+
+Save the generated map:
+
+```bash
+ros2 run nav2_map_server map_saver_cli -f my_map
+```
+
+### Localization and navigation mode
+
+Stop the mapping node before starting AMCL. Use a saved map matching the simulated world; the example below uses the bundled small-house map.
+
+```bash
+ros2 launch mechabot_localization global_localization.launch.py map_name:=small_house use_sim_time:=true
+```
+
+Keep the command multiplexer running, then in another sourced terminal:
+
+```bash
+ros2 launch mechabot_navigation navigation.launch.py use_sim_time:=true
+```
+
+In RViz, set the initial pose and send a navigation goal. For the separate-world launch, start RViz manually if needed.
+
+## ROS interfaces
+
+| Interface | Purpose |
+| --- | --- |
+| `/scan` | Laser scan |
+| `/imu/out` | IMU measurements |
+| `/camera/image_raw` | RGB camera stream |
+| `/camera/camera_info` | Camera calibration metadata |
+| `/joint_states` | Joint state feedback |
+| `/wheel_controller/odom` | Wheel odometry |
+| `/cmd_vel` | Navigation velocity commands into the multiplexer |
+| `/wheel_controller/cmd_vel_unstamped` | Wheel-controller velocity input |
+| `/map` | Occupancy grid |
+| `/tf`, `/tf_static` | Coordinate-frame transforms |
+
+## Engineering work and next steps
+
+- Publish the current physical hardware bringup and ESP32 firmware.
+- Publish custom path-planning, visual odometry and sensor-fusion experiments with their configuration and limitations.
+- Add photographs, wiring diagrams, recorded navigation runs and calibration documentation.
+- Measure navigation success rate, goal error, repeatability and state-estimation accuracy using documented test conditions and ground truth where available.
+- Continue improving drivetrain performance, perception and autonomous behavior.
+
+## Acknowledgments
+
+The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. Additional upstream project and asset attribution will be documented as the source is synchronized.
+
+## Author
+
+**Pramod Panta** — Mechanical Engineering (MEng, University of Alberta), with interests in autonomous robotics, state estimation, computer vision, control and robot learning.
+
+[GitHub profile](https://github.com/pramod5459) · [SO-101 manipulation project](https://github.com/pramod5459/S0101_ros)
