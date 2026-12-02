@@ -125,6 +125,7 @@ These are configurations and capabilities of the published stack, not measured g
 | [mechabot_localization](mechabot_localization/) | AMCL and map server |
 | [mechabot_navigation](mechabot_navigation/) | Nav2 planners, controllers, behavior tree and costmaps |
 | [mechabot_firmware](mechabot_firmware/) | ESP32 control, C++ ros2_control hardware interface, sensor drivers and hardware launch |
+| [rplidar_ros](https://github.com/Slamtec/rplidar_ros/tree/24cc9b6dea97e045bda1408eaa867ce730fd3fc3) | Official SLAMTEC ROS 2 LiDAR driver (pinned submodule) |
 | [mechabot_scripts](mechabot_scripts/) | Camera, IMU, LiDAR, marker and maze experiment scripts |
 
 ## Getting started — simulation
@@ -135,7 +136,7 @@ The development environment uses Ubuntu 22.04 and ROS 2 Humble. Install a compat
 source /opt/ros/humble/setup.bash
 mkdir -p ~/mechabot_ws/src
 cd ~/mechabot_ws/src
-git clone https://github.com/pramod5459/mobile_robot.git
+git clone --recurse-submodules https://github.com/pramod5459/mobile_robot.git
 cd ~/mechabot_ws
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
@@ -201,6 +202,29 @@ ros2 launch mechabot_navigation navigation.launch.py use_sim_time:=true
 
 In RViz, set the initial pose and send a navigation goal. For the separate-world launch, start RViz manually if needed.
 
+## Physical RPLIDAR A1
+
+The official [SLAMTEC RPLIDAR ROS 2 driver](https://github.com/Slamtec/rplidar_ros) is included as a Git submodule, pinned to the same revision used by AMR-Mastery. For an existing clone, run from the repository root:
+
+```bash
+git submodule update --init --recursive
+```
+
+After building and sourcing the workspace, identify the LiDAR serial device (`ls -l /dev/serial/by-id/` or `ls /dev/ttyUSB*`). For the A1, an example standalone launch is:
+
+```bash
+ros2 launch rplidar_ros rplidar_a1_launch.py serial_port:=/dev/ttyUSB1 serial_baudrate:=115200 frame_id:=lidar_link
+```
+
+Replace `/dev/ttyUSB1` with the actual LiDAR device (not the ESP32 port). Check serial access and confirm the frame matches the physical URDF. Verify the scan in a separate sourced terminal:
+
+```bash
+ros2 topic hz /scan
+ros2 topic echo /scan --once
+```
+
+The driver publishes `sensor_msgs/msg/LaserScan` on `/scan`, which SLAM Toolbox, AMCL and Nav2 costmaps consume. Do not run the physical driver and a simulated scan publisher on the same topic simultaneously. The complete hardware bringup remains pending synchronization and this launch has not been tested during the repository update.
+
 ## ROS interfaces
 
 | Interface | Purpose |
@@ -226,7 +250,7 @@ In RViz, set the initial pose and send a navigation goal. For the separate-world
 
 ## Acknowledgments
 
-The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. The imported firmware comes from [MechaMind-Labs/AMR-Mastery](https://github.com/MechaMind-Labs/AMR-Mastery); its original author metadata and upstream license notice are preserved in the firmware package. Additional upstream project and asset attribution will be documented as the source is synchronized.
+The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. The imported firmware comes from [MechaMind-Labs/AMR-Mastery](https://github.com/MechaMind-Labs/AMR-Mastery); its original author metadata and upstream license notice are preserved in the firmware package. The LiDAR driver remains an external SLAMTEC project with its original license and authorship. Additional upstream project and asset attribution will be documented as the source is synchronized.
 
 ## Author
 
