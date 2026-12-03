@@ -270,7 +270,7 @@ The driver publishes `sensor_msgs/msg/LaserScan` on `/scan`, which SLAM Toolbox,
 
 ## Acknowledgments
 
-The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. The imported firmware comes from [MechaMind-Labs/AMR-Mastery](https://github.com/MechaMind-Labs/AMR-Mastery); its original author metadata and upstream license notice are preserved in the firmware package. The LiDAR driver remains an external SLAMTEC project with its original license and authorship. Additional upstream project and asset attribution will be documented as the source is synchronized.
+The Mechabot platform builds on an existing chassis design by Utkarsh. My work focuses on robot assembly, integration, software development and experimentation. The LiDAR driver remains an external SLAMTEC project with its original license and authorship. Additional upstream project and asset attribution will be documented as the source is synchronized.
 
 ## Author
 
