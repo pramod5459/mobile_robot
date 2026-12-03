@@ -8,7 +8,7 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 
 ## Demonstrations
 
-- **Physical robot — autonomous indoor navigation:** video to be added.
+- **Physical robot — autonomous indoor navigation:** [kitchen occupancy map](#real-world-kitchen-mapping); video to be added.
 - **Gazebo — mapping, localization and navigation:** screenshots to be added.
 - **Visual odometry and sensor fusion:** experiment documentation to be added.
 
@@ -100,6 +100,10 @@ The project includes hands-on mechanical assembly, wiring, sensor integration, e
 The mapping package configures SLAM Toolbox with laser scan input, scan matching, loop closure and a 0.05 m occupancy-grid resolution. Maps are stored in the mapping package.
 
 ### Real-world kitchen mapping
+
+<img src="docs/images/hardware/kitchen_occupancy_map.png" alt="Real-world kitchen occupancy grid generated with Mechabot and SLAM Toolbox" width="472">
+
+*LiDAR occupancy grid from the physical robot, 5 cm resolution. The image preserves the original map pixels.*
 
 The [kitchen_area map](mechabot_mapping/maps/kitchen_area/) was generated using the physical Mechabot and SLAM Toolbox, followed by AMCL localization and Nav2 navigation. The saved occupancy grid is 236 × 176 cells at 0.05 m/cell (11.8 × 8.8 m total grid extent). The original PGM data is preserved; only the map name and YAML image reference have changed.
 
