@@ -20,6 +20,8 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 
 ### Mapping and obstacle costmaps
 
+[Watch the 12-second screenshot walkthrough](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/mechabot-mapping-and-costmaps.mp4)
+
 | SLAM Toolbox kitchen map | AMCL localization |
 | --- | --- |
 | <img src="docs/images/hardware/kitchen_occupancy_map.png" width="420" alt="Kitchen occupancy map from SLAM Toolbox"> | <img src="docs/images/hardware/amcl_localization.png" width="420" alt="AMCL localization and LiDAR scan in RViz"> |
@@ -30,11 +32,15 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 
 ### Gazebo and maze setup
 
+[Watch the 12-second screenshot walkthrough](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/mechabot-gazebo-and-maze.mp4)
+
 | Maze layout | Maze LiDAR view | Line-following setup |
 | --- | --- | --- |
 | <img src="docs/images/simulation/maze_preview.png" width="280" alt="Maze layout with start and goal"> | <img src="docs/images/simulation/maze_lidar.png" width="280" alt="Mechabot LiDAR in the Gazebo maze"> | <img src="docs/images/simulation/line_following.png" width="280" alt="Mechabot Gazebo line-following setup"> |
 
 ### Vision experiments
+
+[Watch the 12-second screenshot walkthrough](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/mechabot-vision-experiments.mp4)
 
 | Stereo point cloud | ORB feature matches | Visual odometry |
 | --- | --- | --- |
