@@ -20,3 +20,9 @@ This screencast shows a different run from the hardware demo.
 - [Mechabot and its LiDAR in the Gazebo maze](simulation/maze_lidar.png)
 - [Maze layout with start and goal](simulation/maze_preview.png)
 - [Gazebo line-following setup](simulation/line_following.png)
+
+## Vision experiments
+
+- [Stereo point cloud in RViz](simulation/stereo_point_cloud.png)
+- [ORB feature matches across camera frames](simulation/orb_matches.png)
+- [Visual odometry in RViz](simulation/visual_odometry.png)
