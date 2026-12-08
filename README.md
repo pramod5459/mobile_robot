@@ -10,7 +10,6 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 
 - **Physical robot:** [Open or download the Mechabot MP4](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/Mechabot_Demo_Corrected.mp4)
 - **Mapping:** [Kitchen occupancy map](#real-world-kitchen-mapping)
-- **SLAM, Nav2 and Gazebo:** [experiment screenshots](docs/images/experiment_gallery.md), including the maze setup and obstacle costmaps.
 - **Visual odometry and sensor fusion:** experiment documentation to be added.
 
 ![Mechabot driving indoors](docs/videos/mechabot-preview.gif)
@@ -18,6 +17,28 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 ![Mechabot with its 2D LiDAR and front sensors](docs/images/mechabot/5894.jpg)
 
 [View all seven hardware photos](docs/images/mechabot/).
+
+### Mapping and obstacle costmaps
+
+| SLAM Toolbox kitchen map | AMCL localization |
+| --- | --- |
+| <img src="docs/images/hardware/kitchen_occupancy_map.png" width="420" alt="Kitchen occupancy map from SLAM Toolbox"> | <img src="docs/images/hardware/amcl_localization.png" width="420" alt="AMCL localization and LiDAR scan in RViz"> |
+
+| Global path and costmap | Obstacle updates |
+| --- | --- |
+| <img src="docs/images/hardware/nav2_costmap_global_path.png" width="420" alt="Nav2 global path and costmap inflation"> | <img src="docs/images/hardware/nav2_costmap_obstacle_updates.png" width="420" alt="Live obstacle updates in the Nav2 costmap"> |
+
+### Gazebo and maze setup
+
+| Maze layout | Maze LiDAR view | Line-following setup |
+| --- | --- | --- |
+| <img src="docs/images/simulation/maze_preview.png" width="280" alt="Maze layout with start and goal"> | <img src="docs/images/simulation/maze_lidar.png" width="280" alt="Mechabot LiDAR in the Gazebo maze"> | <img src="docs/images/simulation/line_following.png" width="280" alt="Mechabot Gazebo line-following setup"> |
+
+### Vision experiments
+
+| Stereo point cloud | ORB feature matches | Visual odometry |
+| --- | --- | --- |
+| <img src="docs/images/simulation/stereo_point_cloud.png" width="280" alt="Stereo point cloud in RViz"> | <img src="docs/images/simulation/orb_matches.png" width="280" alt="ORB features matched across camera frames"> | <img src="docs/images/simulation/visual_odometry.png" width="280" alt="Visual odometry in RViz"> |
 
 ## Project status
 
