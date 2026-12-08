@@ -2,6 +2,8 @@
 
 ## SLAM, localization and navigation
 
+![Live SLAM Toolbox mapping in RViz](hardware/slam_toolbox_live_mapping.png)
+
 - [Real-world kitchen occupancy map from SLAM Toolbox](hardware/kitchen_occupancy_map.png)
 - [AMCL localization and live LiDAR scan](hardware/amcl_localization.png)
 - [Nav2 global path and inflated costmap](hardware/nav2_costmap_global_path.png)
