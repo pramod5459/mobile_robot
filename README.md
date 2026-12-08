@@ -8,11 +8,15 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 
 ## Demonstrations
 
-- **Physical robot — autonomous indoor navigation:** [kitchen occupancy map](#real-world-kitchen-mapping); video to be added.
+- **Physical robot:** [Mechabot indoor navigation demo](docs/videos/Mechabot_Demo_Corrected.mp4)
+- **RViz:** [Separate Nav2 run showing the approach and goal result](docs/videos/Mechabot_RViz_Navigation.mp4)
+- **Mapping:** [Kitchen occupancy map](#real-world-kitchen-mapping)
 - **Gazebo — mapping, localization and navigation:** screenshots to be added.
 - **Visual odometry and sensor fusion:** experiment documentation to be added.
 
-<!-- Add actual photographs under docs/images/ and links to recorded demonstrations here. -->
+![Mechabot with its 2D LiDAR and front sensors](docs/images/mechabot/5894.jpg)
+
+[View all seven hardware photos](docs/images/mechabot/).
 
 ## Project status
 
