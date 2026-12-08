@@ -9,14 +9,11 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 ## Demonstrations
 
 - **Physical robot:** [Open or download the Mechabot MP4](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/Mechabot_Demo_Corrected.mp4)
-- **RViz:** [Open or download the separate RViz MP4](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/Mechabot_RViz_Navigation.mp4)
 - **Mapping:** [Kitchen occupancy map](#real-world-kitchen-mapping)
 - **SLAM, Nav2 and Gazebo:** [experiment screenshots](docs/images/experiment_gallery.md), including the maze setup and obstacle costmaps.
 - **Visual odometry and sensor fusion:** experiment documentation to be added.
 
 ![Mechabot driving indoors](docs/videos/mechabot-preview.gif)
-
-![RViz navigation and arrival from a separate run](docs/videos/rviz-preview.gif)
 
 ![Mechabot with its 2D LiDAR and front sensors](docs/images/mechabot/5894.jpg)
 

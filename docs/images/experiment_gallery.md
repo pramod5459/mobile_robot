@@ -7,6 +7,14 @@
 - [Nav2 global path and inflated costmap](hardware/nav2_costmap_global_path.png)
 - [Nav2 obstacle updates in RViz](hardware/nav2_costmap_obstacle_updates.png)
 
+## Separate RViz navigation recording
+
+This screencast shows a different run from the hardware demo.
+
+![RViz navigation and goal arrival](../videos/rviz-preview.gif)
+
+[Open or download the RViz MP4](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/Mechabot_RViz_Navigation.mp4)
+
 ## Gazebo and maze experiments
 
 - [Mechabot and its LiDAR in the Gazebo maze](simulation/maze_lidar.png)
