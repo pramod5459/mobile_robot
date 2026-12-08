@@ -8,7 +8,7 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 
 ## Demonstrations
 
-- **Physical robot:** [Open or download the Mechabot MP4](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/Mechabot_Demo_Corrected.mp4)
+- **Mechabot short demo (37 seconds):** [Watch the robot stop and the camera pan to the laptop](https://raw.githubusercontent.com/pramod5459/mobile_robot/main/docs/videos/Mechabot_Demo_Corrected.mp4)
 - **Mapping:** [Kitchen occupancy map](#real-world-kitchen-mapping)
 - **Visual odometry and sensor fusion:** experiment documentation to be added.
 
