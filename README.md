@@ -12,7 +12,7 @@ On physical hardware, Mechabot has successfully navigated autonomously to a room
 - **Mapping:** [Kitchen occupancy map](#real-world-kitchen-mapping)
 - **Visual odometry and sensor fusion:** experiment documentation to be added.
 
-![Mechabot driving indoors](docs/videos/mechabot-preview.gif)
+<img src="docs/videos/robot-to-laptop.gif" width="300" alt="Mechabot stopped, then the phone pans to RViz on the laptop">
 
 ![Mechabot with its 2D LiDAR and front sensors](docs/images/mechabot/5894.jpg)
 
